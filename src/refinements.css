@@ -453,3 +453,25 @@
 
 .whatsapp-contact:hover { background: #056334; }
 .whatsapp-contact:focus-visible { outline: 3px solid #082b44; outline-offset: 3px; }
+
+.product-image:has(.product-stock-ribbon) {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-stock-ribbon {
+  position: absolute;
+  z-index: 1;
+  top: 43px;
+  right: -51px;
+  width: 200px;
+  padding: 7px 0;
+  transform: rotate(45deg);
+  background: #b91522;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}

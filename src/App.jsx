@@ -19,7 +19,7 @@ import industrialBanner from './promo-media/industrial_ro';
 import pumpBanner from './promo-media/pump';
 import iceBanner from './promo-media/ice';
 import controllerBanner from './promo-media/controller';
-import { isPublicProduct } from './catalogue-visibility.js';
+import { catalogueProduct, isPublicProduct } from './catalogue-visibility.js';
 import housingBanner from './promo-media/housing';
 
 const emptyProduct = { name: '', category: 'RO Home Use', description: '', image_url: '', source_url: '', featured: false, active: true, sort_order: 0 };
@@ -88,7 +88,7 @@ function App() {
     async function load() {
       const timeout = AbortSignal.timeout(7000);
       const [p, o, c] = await Promise.all([
-        supabase.from('products').select('id,name,category,description,image_url,source_url,featured,active,sort_order').order('sort_order').order('created_at', { ascending: false }).abortSignal(timeout),
+        supabase.from('products').select('id,name,category,description,image_url,source_url,featured,active,sort_order').order('sort_order').order('created_at', { ascending: false }).order('id').abortSignal(timeout),
         supabase.from('promotions').select('*').order('sort_order').abortSignal(timeout),
         supabase.from('site_content').select('key,value').abortSignal(timeout),
       ]);
@@ -163,7 +163,7 @@ function App() {
     else setPromotions(previous => previous.filter(p => p.id !== item.id));
     flash('Removed.');
   }
-  const activeProducts = products.filter(isPublicProduct);
+  const activeProducts = products.filter(isPublicProduct).map(catalogueProduct);
   const categoryCounts = activeProducts.reduce((counts, product) => {
     counts[product.category || 'Other equipment'] = (counts[product.category || 'Other equipment'] || 0) + 1;
     return counts;
@@ -545,7 +545,7 @@ function CataloguePhoto({ sources, alt, eager = false }) {
 
 function ProductImage({ product, actions, eager = false, imageOverride }) {
   const sources = productSources(product, imageOverride);
-  return <div className="product-image"><CataloguePhoto key={sources.join('|')} sources={sources} alt={product.name} eager={eager}/>{actions}</div>;
+  return <div className="product-image"><CataloguePhoto key={sources.join('|')} sources={sources} alt={product.name} eager={eager}/>{product.outOfStock && <span className="product-stock-ribbon">Out of stock</span>}{actions}</div>;
 }
 function ProductGallery({ product, images, actions }) {
   const [index, setIndex] = useState(0);
