@@ -4,7 +4,7 @@ export const accessoriesProducts = [
     "name": "Bio+ H2AAA Hydrogen-Rich Water Filter",
     "category": "Accessories 2",
     "description": "Inline Bio+ H2AAA cartridge for a compatible water filtration system. Confirm the connection type and housing before ordering.",
-    "image_url": "https://water.co.bw/product-images/accessories-2-bio-h2aaa-inline.webp",
+    "image_url": "https://water.co.bw/product-images/accessories-2-bio-h2aaa-cartridge.webp",
     "active": true
   },
   {
@@ -129,9 +129,9 @@ export const accessoriesProducts = [
   },
   {
     "id": "53efa121-503d-4a74-8269-2b2586511238",
-    "name": "Replacement Water Dispenser Taps",
+    "name": "Fountain Taps",
     "category": "Accessories 2",
-    "description": "Replacement taps for compatible water dispensers. Match the thread, seal and hot or cold position to your unit.",
+    "description": "Replacement fountain taps for compatible water units. Match the thread, seal and handle style to your existing tap.",
     "image_url": "https://water.co.bw/product-images/accessories-2-replacement-dispenser-taps.webp",
     "active": true
   },
@@ -212,7 +212,7 @@ export const accessoriesProducts = [
     "name": "Patio Mist Cooling Kit",
     "category": "Accessories 2",
     "description": "Outdoor misting kit with tubing, mist nozzles and connectors for patios, gazebos and similar outdoor areas.",
-    "image_url": "https://water.co.bw/product-images/accessories-2-patio-mist-kit.webp",
+    "image_url": "https://water.co.bw/product-images/accessories-2-patio-mist-cooling-kit.webp",
     "active": true
   },
   {
@@ -228,7 +228,7 @@ export const accessoriesProducts = [
     "name": "USB Rechargeable Bottle Water Dispenser",
     "category": "Accessories 2",
     "description": "One-touch pump for compatible water bottles. The packaging lists a USB rechargeable design, stainless steel spout and silicone intake tube.",
-    "image_url": "https://water.co.bw/product-images/accessories-2-rechargeable-bottle-dispenser.webp",
+    "image_url": "https://water.co.bw/product-images/accessories-2-usb-bottle-pump.webp",
     "active": true
   },
   {
@@ -245,6 +245,22 @@ export const accessoriesProducts = [
     "category": "Accessories 2",
     "description": "Tray-style leak detector for compatible equipment. The packaging shows a replaceable compressed textile element and a mechanical inlet shutoff.",
     "image_url": "https://water.co.bw/product-images/accessories-2-mechanical-leak-detector.webp",
+    "active": true
+  },
+  {
+    "id": "d993b9f0-55dd-4be9-a2be-aab83a048e26",
+    "name": "Goldstone G-200 DC to AC Inverter",
+    "category": "Accessories 2",
+    "description": "Goldstone G-200 inverter for converting a 12 V DC supply to 230 V AC. The packaging lists lights, radios and other small electronics as example applications.",
+    "image_url": "https://water.co.bw/product-images/accessories-2-goldstone-g200.webp",
+    "active": true
+  },
+  {
+    "id": "a736bd00-aeb5-4bf9-94f0-e1f80beed921",
+    "name": "Sanctity Inline Descaler",
+    "category": "Accessories 2",
+    "description": "Blue inline descaler for water lines where limescale is a concern. The supplied unit is shown with a threaded housing and a brass valve. Confirm the fittings with Puritech before ordering.",
+    "image_url": "https://water.co.bw/product-images/accessories-2-sanctity-inline-descaler.webp",
     "active": true
   }
 ];
