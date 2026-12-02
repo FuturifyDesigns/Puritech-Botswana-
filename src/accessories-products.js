@@ -228,7 +228,7 @@ export const accessoriesProducts = [
     "name": "USB Rechargeable Bottle Water Dispenser",
     "category": "Accessories 2",
     "description": "One-touch pump for compatible water bottles. The packaging lists a USB rechargeable design, stainless steel spout and silicone intake tube.",
-    "image_url": "https://water.co.bw/product-images/accessories-2-usb-bottle-pump.webp",
+    "image_url": "https://water.co.bw/product-images/accessories-2-automatic-water-dispenser.webp",
     "active": true
   },
   {
