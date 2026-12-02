@@ -1,3 +1,10 @@
+import { accessoriesProducts } from './accessories-products.js';
+
+export function mergeCatalogue(products) {
+  const existingIds = new Set(products.map(product => product.id));
+  return [...products, ...accessoriesProducts.filter(product => !existingIds.has(product.id))];
+}
+
 const removedCategories = new Set([
   'air coolers',
   'batteries solar products',

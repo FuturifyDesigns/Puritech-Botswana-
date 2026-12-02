@@ -1,7 +1,7 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { catalogueProduct, isPublicProduct } from '../src/catalogue-visibility.js';
+import { catalogueProduct, isPublicProduct, mergeCatalogue } from '../src/catalogue-visibility.js';
 import { articles, solutionPages } from '../src/pages.js';
 
 const root = path.resolve('dist');
@@ -28,20 +28,25 @@ const routes = new Map([
   ...articles.map(article => ['journal/' + article.slug, [article.title, article.teaser]])
 ]);
 
+let sourceProducts = [];
 try {
   const response = await fetch('https://azvpkkxbtnbbgpyvzbuw.supabase.co/rest/v1/products?select=id,name,category,description,image_url,source_url,featured,active,sort_order&active=eq.true&order=sort_order.asc,created_at.desc,id.asc&limit=1000', {
     headers: { apikey: process.env.SUPABASE_PUBLISHABLE_KEY }, signal: AbortSignal.timeout(15000)
   });
   if (!response.ok) throw new Error('Catalogue returned ' + response.status);
-  const products = (await response.json()).filter(isPublicProduct).map(catalogueProduct);
-  await fs.writeFile(path.join(root, 'catalogue-snapshot.json'), JSON.stringify(products));
-  for (const item of products) {
-    if (!/^[0-9a-f-]{36}$/i.test(item.id)) continue;
-    const image = media[item.image_url];
-    routes.set('product/' + item.id, [item.name, item.description || ('Enquire about ' + item.name + ' at Puritech Botswana.'), image]);
-  }
+  sourceProducts = await response.json();
 } catch (error) {
-  console.log('Product route generation skipped: ' + error.message);
+  console.log('Live catalogue fetch failed: ' + error.message);
+}
+
+const products = mergeCatalogue(sourceProducts).filter(isPublicProduct).map(catalogueProduct);
+if (sourceProducts.length) {
+  await fs.writeFile(path.join(root, 'catalogue-snapshot.json'), JSON.stringify(products));
+}
+for (const item of products) {
+  if (!/^[0-9a-f-]{36}$/i.test(item.id)) continue;
+  const image = media[item.image_url] || (item.image_url?.startsWith(origin + '/product-images/accessories-2-') ? item.image_url.slice(origin.length + 1) : undefined);
+  routes.set('product/' + item.id, [item.name, item.description || ('Enquire about ' + item.name + ' at Puritech Botswana.'), image]);
 }
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);

@@ -19,7 +19,7 @@ import industrialBanner from './promo-media/industrial_ro';
 import pumpBanner from './promo-media/pump';
 import iceBanner from './promo-media/ice';
 import controllerBanner from './promo-media/controller';
-import { catalogueProduct, isPublicProduct } from './catalogue-visibility.js';
+import { catalogueProduct, isPublicProduct, mergeCatalogue } from './catalogue-visibility.js';
 import housingBanner from './promo-media/housing';
 
 const emptyProduct = { name: '', category: 'RO Home Use', description: '', image_url: '', source_url: '', featured: false, active: true, sort_order: 0 };
@@ -163,7 +163,7 @@ function App() {
     else setPromotions(previous => previous.filter(p => p.id !== item.id));
     flash('Removed.');
   }
-  const activeProducts = products.filter(isPublicProduct).map(catalogueProduct);
+  const activeProducts = mergeCatalogue(products).filter(isPublicProduct).map(catalogueProduct);
   const categoryCounts = activeProducts.reduce((counts, product) => {
     counts[product.category || 'Other equipment'] = (counts[product.category || 'Other equipment'] || 0) + 1;
     return counts;
@@ -177,7 +177,7 @@ function App() {
   const activePromos = promotions.filter(p => p.active);
   const edit = (fields, title, defaults = {}) => setModal({ kind: 'content', title, fields, item: Object.fromEntries(fields.map(f => [f, content[f] || defaults[f] || ''])) });
   const chooseCategory = value => { setCategory(value); setVisibleCount(24); navigate('products'); };
-  const productActions = item => isEditor && <div className="card-edit"><button aria-label={`Edit ${item.name}`} onClick={e => { e.stopPropagation(); setModal({ kind: 'product', item }); }}><Edit3 size={15}/></button><button aria-label={`Delete ${item.name}`} onClick={e => { e.stopPropagation(); remove('product', item); }}><Trash2 size={15}/></button></div>;
+  const productActions = item => isEditor && cmsReady && products.some(product => product.id === item.id) && <div className="card-edit"><button aria-label={`Edit ${item.name}`} onClick={e => { e.stopPropagation(); setModal({ kind: 'product', item }); }}><Edit3 size={15}/></button><button aria-label={`Delete ${item.name}`} onClick={e => { e.stopPropagation(); remove('product', item); }}><Trash2 size={15}/></button></div>;
   const currentSolution = solutionPages.find(item => item.slug === page);
   const currentArticle = articles.find(item => page === `journal/${item.slug}`);
   const currentProduct = page.startsWith('product/') ? activeProducts.find(item => String(item.id) === page.slice(8)) : null;
